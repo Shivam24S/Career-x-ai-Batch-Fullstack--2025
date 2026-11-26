@@ -2,15 +2,22 @@ import express from "express";
 import httpError from "./middleware/HttpError.js";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
+import authRoutes from "./routes/authRoutes.js";
 
 dotenv.config({ path: "./.env" });
 
 const app = express();
 
+// app.use(express.urlencoded());
+
+app.set("view engine", "ejs");
+
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.json("hello from server");
+app.use("/auth", authRoutes);
+
+app.get("/", (req, res, next) => {
+  res.render("home");
 });
 
 app.use((req, res, next) => {
@@ -28,24 +35,22 @@ app.use((error, req, res, next) => {
 
 const port = process.env.PORT || 5000;
 
-async function startServer(){
-   try {
-    
+async function startServer() {
+  try {
     const connect = await connectDB();
 
-    if(!connect){
-        throw new Error("Failed to connect DB");
-
+    if (!connect) {
+      throw new Error("Failed to connect DB");
     }
-    app.listen(port,(err)=>{
-        if(err){
-            return console.log(err)
-        }
-        console.log(`server is running on port ${port}`);
-    })
-   } catch (error) {
+    app.listen(port, (err) => {
+      if (err) {
+        return console.log(err);
+      }
+      console.log(`server is running on port ${port}`);
+    });
+  } catch (error) {
     console.log(error);
-    process.exit(1)
-   }
+    process.exit(1);
+  }
 }
-startServer()
+startServer();
