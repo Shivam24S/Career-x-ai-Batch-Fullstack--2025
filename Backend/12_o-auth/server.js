@@ -4,6 +4,8 @@ import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 
+import passport from "./config/passport.js";
+
 dotenv.config({ path: "./.env" });
 
 const app = express();
@@ -15,6 +17,8 @@ app.set("view engine", "ejs");
 app.use(express.json());
 
 app.use("/auth", authRoutes);
+
+app.use(passport.initialize());
 
 app.get("/", (req, res, next) => {
   res.render("home");
