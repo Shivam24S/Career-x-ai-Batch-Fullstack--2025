@@ -20,7 +20,7 @@ passport.use(
         if (!alreadyUser) {
           const newUser = User.create({
             name: profile.displayName,
-            email: profile.email[0]?.value,
+            email: profile.emails[0]?.value,
             google_id: profile.id,
           });
 
@@ -34,5 +34,9 @@ passport.use(
     },
   ),
 );
+
+passport.serializeUser((user, done) => {
+  done(null, user.id);
+});
 
 export default passport;

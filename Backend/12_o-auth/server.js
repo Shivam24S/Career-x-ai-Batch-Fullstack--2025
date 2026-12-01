@@ -3,12 +3,26 @@ import httpError from "./middleware/HttpError.js";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
+import session from "express-session";
 
 import passport from "./config/passport.js";
 
 dotenv.config({ path: "./.env" });
 
 const app = express();
+
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    cookie: function (req) {
+      return {
+        secure: false,
+        maxAge: 24 * 60 * 60,
+      };
+    },
+  }),
+);
 
 // app.use(express.urlencoded());
 
