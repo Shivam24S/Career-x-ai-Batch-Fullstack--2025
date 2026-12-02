@@ -3,6 +3,7 @@ import httpError from "./middleware/HttpError.js";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
+import profileRoutes from "./routes/profileRoutes.js";
 import session from "express-session";
 
 import passport from "./config/passport.js";
@@ -15,10 +16,11 @@ app.use(
   session({
     secret: process.env.SESSION_SECRET,
     resave: false,
+    saveUninitialized: true,
     cookie: function (req) {
       return {
         secure: false,
-        maxAge: 24 * 60 * 60,
+        maxAge: 24 * 60 * 60 * 1000,
       };
     },
   }),
@@ -30,9 +32,11 @@ app.set("view engine", "ejs");
 
 app.use(express.json());
 
-app.use("/auth", authRoutes);
-
 app.use(passport.initialize());
+app.use(passport.session());
+
+app.use("/auth", authRoutes);
+app.use("/profile", profileRoutes);
 
 app.get("/", (req, res, next) => {
   res.render("home");

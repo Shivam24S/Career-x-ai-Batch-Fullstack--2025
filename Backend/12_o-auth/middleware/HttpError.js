@@ -1,6 +1,6 @@
 class httpError extends Error{
     constructor(message,statusCode){
-        super(statusCode)
+        super(message)
         this.statusCode = statusCode;
     }
 }

@@ -17,7 +17,7 @@ router.get(
   "/google/callback",
   passport.authenticate("google", { failureRedirect: "/" }),
   (req, res) => {
-    res.render("profile");
+    res.redirect("/profile");
   },
 );
 
