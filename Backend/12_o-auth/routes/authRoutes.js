@@ -1,6 +1,7 @@
 import express from "express";
 
 import passport from "passport";
+import httpError from "../middleware/HttpError.js";
 
 const router = express.Router();
 
@@ -20,5 +21,15 @@ router.get(
     res.redirect("/profile");
   },
 );
+
+router.get("/logout", (req, res, next) => {
+  req.logout((err) => {
+    if (err) {
+      next(new httpError("failed to get logout"));
+    }
+
+    res.redirect("/");
+  });
+});
 
 export default router;

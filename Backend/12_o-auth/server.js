@@ -39,7 +39,7 @@ app.use("/auth", authRoutes);
 app.use("/profile", profileRoutes);
 
 app.get("/", (req, res, next) => {
-  res.render("home");
+  res.render("home", { user: req.user });
 });
 
 app.use((req, res, next) => {

@@ -13,7 +13,17 @@
     <h1>Home Page</h1>
 
 
-    <a href="/auth/login">login</a>
+
+    <% if(user) {%>
+
+        <a href="/profile"> go to profile</a>
+
+       <%} else { %>
+        
+        <a href="/auth/login">login</a>
+
+        <%}%>
+    
 
 </body>
 
