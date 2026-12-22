@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
 
 const userSchema = new mongoose.Schema(
   {
@@ -43,6 +44,18 @@ const userSchema = new mongoose.Schema(
     timestamps: true,
   },
 );
+
+userSchema.pre("save", async function () {
+  try {
+    const user = this;
+
+    if (user.isModified("password")) {
+      user.password = await bcrypt.hash(user.password, 8);
+    }
+  } catch (error) {
+    console.log(error);
+  }
+});
 
 const User = mongoose.model("User", userSchema);
 
