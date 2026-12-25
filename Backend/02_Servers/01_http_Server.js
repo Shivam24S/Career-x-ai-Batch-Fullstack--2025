@@ -1,7 +1,7 @@
 import http from "http";
 
 const server = http.createServer((req, res) => {
-  res.write("hello from server");
+  res.write("<h1>hello</h1>");
   res.end();
 });
 

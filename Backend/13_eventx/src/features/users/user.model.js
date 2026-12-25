@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
+import { email } from "zod";
 
 const userSchema = new mongoose.Schema(
   {
@@ -56,6 +57,28 @@ userSchema.pre("save", async function () {
     console.log(error);
   }
 });
+
+userSchema.statics.findByCredential = async function (email, password) {
+  try {
+    const user = await this.findOne({ email });
+
+    console.log("user", user);
+
+    if (!user) {
+      throw new Error("unable to login");
+    }
+
+    const isMatched =  bcrypt.compare(user.password, password);
+
+    if (!isMatched) {
+      throw new Error("unable to login");
+    }
+
+    return user;
+  } catch (error) {
+    console.log(error);
+  }
+};
 
 const User = mongoose.model("User", userSchema);
 

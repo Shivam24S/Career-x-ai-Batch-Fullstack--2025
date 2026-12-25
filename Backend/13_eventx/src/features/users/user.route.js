@@ -11,6 +11,10 @@ UserRoute.post(
   userController.registerUser,
 );
 
-UserRoute.get("/:id",userController.getById);
+UserRoute.post("/login", userController.login);
+
+UserRoute.get("/:id", userController.getById);
+UserRoute.patch("/:id", userController.updateUser);
+UserRoute.delete("/:id", userController.deleteUser);
 
 export default UserRoute;
